@@ -251,9 +251,10 @@ section { scroll-margin-top: 84px; }
 .swipe { position: relative; height: 170px; }
 .swipe .card { position: absolute; inset: 0 12px 18px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
 .swipe .card:nth-child(1) { transform: translateY(18px) scale(.92); opacity: .55; }
-.swipe .card:nth-child(2) { transform: translateY(9px) scale(.96); opacity: .8; }
+.swipe .card:nth-child(2) { animation: swipe-next 5s var(--ease) infinite; }
 .swipe .card:nth-child(3) { animation: swipe 5s var(--ease) infinite; }
-@keyframes swipe { 0%, 55% { transform: none; opacity: 1; } 75% { transform: translateX(120%) rotate(12deg); opacity: 0; } 76% { transform: translateY(18px) scale(.92); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes swipe { 0%, 55%, 100% { transform: none; opacity: 1; } 75% { transform: translateX(120%) rotate(12deg); opacity: 0; } 76%, 99.9% { transform: translateY(18px) scale(.92); opacity: 0; } }
+@keyframes swipe-next { 0%, 55%, 100% { transform: translateY(9px) scale(.96); opacity: .8; } 75%, 99.9% { transform: none; opacity: 1; } }
 .swipe .acts { display: flex; justify-content: center; gap: 14px; }
 .swipe .acts span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--sage); font-size: 15px; }
 
@@ -350,7 +351,8 @@ footer a:hover { color: var(--teal-deep); }
 .js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .float, .die, .swipe .card:nth-child(3), .pulse, .place-grid.swap .pcard { animation: none !important; }
+  .float, .die, .swipe .card:nth-child(2), .swipe .card:nth-child(3), .pulse, .place-grid.swap .pcard { animation: none !important; }
+  .swipe .card:nth-child(2) { transform: translateY(9px) scale(.96); opacity: .8; }
   html { scroll-behavior: auto; }
 }
 
