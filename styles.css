@@ -309,22 +309,42 @@ section { scroll-margin-top: 84px; }
 .perks span { font-size: 15px; color: #a9c4bf; }
 
 .biz-form { background: var(--surface); color: var(--ink); border-radius: 28px; padding: 34px; }
-/* Center the registration card beside the business details. */
+/* A quiet, centered registration action on the dark business section. */
 .biz .biz-form {
   align-self: center;
   justify-self: center;
+  display: flex;
+  justify-content: center;
   width: 100%;
   max-width: 420px;
-  padding: 28px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, .12);
+  padding: 24px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 .biz .biz-form .btn {
+  width: auto;
+  max-width: 100%;
   min-height: 56px;
   height: auto;
-  padding: 16px 20px;
+  padding: 18px 30px;
+  border: 1px solid #e8dfcf;
+  border-radius: 12px;
+  background: #eee7db;
+  color: #163d3b;
   justify-content: center;
   text-align: center;
+  line-height: 1.4;
+}
+.biz .biz-form .btn:hover {
+  background: #e2d6c2;
+  border-color: #e2d6c2;
+  color: #163d3b;
+}
+.biz .biz-form .btn:focus-visible {
+  outline: 2px solid #eee7db;
+  outline-offset: 5px;
 }
 .biz-form h3 { font-size: 26px; color: var(--teal-deep); margin-bottom: 6px; }
 .biz-form .small { margin: 0 0 24px; }
